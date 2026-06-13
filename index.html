@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Efecto congelado</title>
+
+<style>
+body {
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  font-family:Arial;
+}
+
+#bloqueo {
+  position:fixed;
+  inset:0;
+  background:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  font-size:35px;
+}
+
+#tiempo {
+  font-size:50px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="bloqueo">
+  ❄️ Pantalla congelada
+  <div id="tiempo">5</div>
+</div>
+
+<script>
+
+let segundos = 5;
+let tiempo = document.getElementById("tiempo");
+
+let cuenta = setInterval(()=>{
+  segundos--;
+  tiempo.textContent = segundos;
+
+  if(segundos <= 0){
+    clearInterval(cuenta);
+    document.getElementById("bloqueo").style.display="none";
+  }
+
+},1000);
+
+</script>
+
+</body>
+</html>
